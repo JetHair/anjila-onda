@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { architect, withBase } from '@data/site';
+---
+
+<BaseLayout title={`Page not found — ${architect.fullName}`}>
+  <section class="sub-hero">
+    <div class="sub-hero__inner">
+      <h1 class="m-text-3">
+        404<span class="m-dot" aria-hidden="true"></span>
+      </h1>
+      <p class="m-text-5 sub-hero__lead">
+        This page could not be found. Return home to explore projects and artworks.
+      </p>
+      <div>
+        <a class="m-btn" href={withBase('/')}>
+          <span class="m-btn__label">Back home</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

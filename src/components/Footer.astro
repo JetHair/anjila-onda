@@ -1,0 +1,54 @@
+---
+import { architect, withBase } from '@data/site';
+import { getAllProjects } from '@data/portfolio';
+
+const recentProjects = (await getAllProjects()).slice(0, 4);
+const currentYear = new Date().getFullYear();
+---
+
+<footer id="footer" data-8b-section="footer">
+  <p class="m-text-2 footer__bye" style="--len:3">
+    <span class="footer__word">Bye</span><span class="footer__period" aria-hidden="true"><span class="footer__aperture"><img class="footer__img" src={withBase('/images/hero-orb.jpg')} width="960" height="960" alt="" /><span class="footer__tint"></span></span></span>
+  </p>
+  <div class="footer__grid">
+    <nav class="footer__col" aria-label="Footer">
+      <p class="m-text-6 footer__label">Explore</p>
+      <a class="m-link-2" href={withBase('/')}>Home</a>
+      <a class="m-link-2" href={withBase('/#projects')}>Projects</a>
+      <a class="m-link-2" href={withBase('/#artworks')}>Artworks</a>
+      <a class="m-link-2" href={withBase('/#capabilities')}>What I do</a>
+      <a class="m-link-2" href={withBase('/about')}>About</a>
+    </nav>
+    <div class="footer__col">
+      <p class="m-text-6 footer__label">Recent Projects</p>
+      {recentProjects.map((project) => (
+        <a class="m-link-2" href={withBase(`/projects/${project.slug}`)}>
+          {project.title}
+        </a>
+      ))}
+    </div>
+    <div class="footer__col">
+      <p class="m-text-6 footer__label">Archive</p>
+      <a class="m-link-2" href={withBase('/projects')}>All Projects</a>
+      <a class="m-link-2" href={withBase('/artworks')}>All Artworks</a>
+      <a class="m-link-2" href={withBase('/#contact')}>Let's talk</a>
+    </div>
+    <div class="footer__cta-col">
+      <p class="m-text-7">
+        Personal portfolio of {architect.fullName}<span class="m-dot" aria-hidden="true"></span>
+      </p>
+      <p class="m-text-6 footer__note">
+        Architecture, interior spaces, conservation studies, and visual artworks.
+      </p>
+      <a class="m-btn" href={withBase('/projects')}>
+        <span class="m-btn__label">Browse all projects</span>
+      </a>
+    </div>
+  </div>
+  <div class="footer__legal m-text-6">
+    <p>&copy; {currentYear} {architect.fullName}</p>
+    <p>
+      Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a>
+    </p>
+  </div>
+</footer>

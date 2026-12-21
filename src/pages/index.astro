@@ -1,0 +1,339 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { architect, capabilities, withBase } from '@data/site';
+import { getAllProjects, getAllArtworks } from '@data/portfolio';
+
+const projects = await getAllProjects();
+const artworks = await getAllArtworks();
+---
+
+<BaseLayout title={architect.metaTitle} description={architect.metaDescription}>
+  <!-- hero: first screen: one-word greeting whose full stop is a giant round photo morphing into #statement dot -->
+  <section id="hero" data-8b-section="hero" aria-labelledby="hero-title">
+    <div class="hero__intro">
+      <p class="m-text-5 hero__lead">{architect.heroLead}</p>
+      <a class="m-link hero__link" href="#projects">
+        <span class="m-link__label">See the projects</span>
+        <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+        </svg>
+      </a>
+    </div>
+    <h1 class="m-text-2 hero__title" id="hero-title" style="--len:5">
+      <span class="hero__word">
+        <span class="hero__mask">
+          <span class="hero__glyphs">{architect.heroTitle}</span>
+        </span>
+      </span><span class="hero__period" aria-hidden="true">
+        <span class="hero__stage">
+          <span class="hero__orbit"><span class="hero__moon"></span></span>
+          <span class="hero__aperture" data-8b-box="hero-ap">
+            <img
+              class="hero__img"
+              src={withBase('/images/hero-orb.jpg')}
+              width="960"
+              height="960"
+              alt=""
+              fetchpriority="high"
+            />
+            <span class="hero__tint"></span>
+          </span>
+        </span>
+      </span>
+    </h1>
+  </section>
+
+  <!-- statement: two-line statement, word-by-word ink reveal paragraph, and index links -->
+  <section id="statement" data-8b-section="statement" aria-labelledby="statement-title">
+    <h2 class="m-text-3 statement__title" id="statement-title">
+      <span class="statement__line">{architect.statementLines[0]}</span>
+      <span class="statement__line">
+        {architect.statementLines[1]}<span class="m-dot statement__dot" aria-hidden="true" data-8b-box="statement-dot@html"></span>
+      </span>
+    </h2>
+    <div class="statement__body">
+      <p class="m-text-5 statement__lead" data-8b-motion="ink" data-8b-split="words">
+        {architect.statementLead}
+      </p>
+      <nav class="statement__index" aria-label="On this page" data-8b-motion="arrive" data-8b-enter="85%">
+        <ul data-8b-items>
+          <li>
+            <a class="m-link" href="#projects">
+              <span class="m-link__label">Projects</span>
+              <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="m-link" href="#artworks">
+              <span class="m-link__label">Artworks</span>
+              <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="m-link" href="#capabilities">
+              <span class="m-link__label">What I do</span>
+              <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="m-link" href={withBase('/about')}>
+              <span class="m-link__label">About me</span>
+              <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="m-link" href="#contact">
+              <span class="m-link__label">Let's talk</span>
+              <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <!-- projects: rotating wheel from Onda's "Never a one-off", placed FIRST with rounded dark plate entrance -->
+  <section id="projects" data-8b-section="projects" aria-labelledby="projects-title">
+    <div class="projects__plate" aria-hidden="true"></div>
+    <div class="again__stage">
+      <div class="again__head" data-8b-box="again-head@section">
+        <h2 class="m-text-3" id="projects-title">
+          Projects<span class="m-dot" aria-hidden="true"></span>
+        </h2>
+        <div class="again__lead-wrap">
+          <p class="m-text-5 again__lead">
+            {projects.length} architectural projects spanning residences, interiors, conservation, and planning.
+          </p>
+          <a class="m-link" href={withBase('/projects')}>
+            <span class="m-link__label">All projects</span>
+            <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="again__swing">
+        <ul class="again__wheel" data-8b-items data-8b-box="again-wheel@section">
+          {projects.map((project) => (
+            <li class="partner">
+              <a class="partner__card" href={withBase(`/projects/${project.slug}`)}>
+                {project.coverImageUrl && (
+                  <img
+                    class="partner__img"
+                    src={project.coverImageUrl}
+                    width="900"
+                    height="1125"
+                    alt={project.title}
+                    loading="lazy"
+                  />
+                )}
+                <div class="partner__text">
+                  <span class="m-badge partner__year">
+                    {project.year}{project.tags[0] ? ` · ${project.tags[0]}` : ''}
+                  </span>
+                  <h3 class="m-text-4 partner__name">{project.title}</h3>
+                  {project.description && (
+                    <p class="m-text partner__line">{project.description}</p>
+                  )}
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- artworks: horizontal scroll-driven track from Onda's "Selected work", placed SECOND -->
+  <section id="artworks" data-8b-section="artworks" aria-labelledby="artworks-title" data-8b-box="work">
+    <div class="work__plate" aria-hidden="true"></div>
+    <div class="work__stage">
+      <div class="work__head">
+        <h2 class="m-text-3" id="artworks-title">
+          Artworks<span class="m-dot" aria-hidden="true"></span>
+        </h2>
+        <div class="work__lead-wrap">
+          <p class="m-text-5 work__lead">
+            Paintings and visual studies shaped by color, memory, and quiet observation.
+          </p>
+          <a class="m-link" href={withBase('/artworks')}>
+            <span class="m-link__label">View artworks</span>
+            <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="work__window">
+        <ul class="work__track" data-8b-items data-8b-box="work-track@section">
+          {artworks.map((artwork) => (
+            <li class="case" data-8b-box="work-case">
+              <a class="case__link" href={withBase(`/artworks#${artwork.slug}`)}>
+                <div class="case__media">
+                  {artwork.imageUrl && (
+                    <img
+                      class="case__img"
+                      src={artwork.imageUrl}
+                      width="1600"
+                      height="1000"
+                      alt={artwork.title}
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+                <span class="m-badge case__tag">
+                  {artwork.year}{artwork.tags[0] ? ` · ${artwork.tags[0]}` : ''}
+                </span>
+                <div class="case__text">
+                  <h3 class="m-text-4 case__name">{artwork.title}</h3>
+                  {artwork.description && (
+                    <p class="m-text-5 case__line">{artwork.description}</p>
+                  )}
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- capabilities: five stacked cards that recede & dim as you scroll -->
+  <section id="capabilities" data-8b-section="capabilities" aria-labelledby="capabilities-title">
+    <div class="capabilities__head">
+      <h2 class="m-text-3" id="capabilities-title" data-8b-motion="rise">
+        What I do<span class="m-dot" aria-hidden="true"></span>
+      </h2>
+      <p class="m-text-5 capabilities__lead">
+        Five areas across architecture, interiors, conservation, and visual exploration.
+      </p>
+    </div>
+    <ol class="capabilities__deck" data-8b-items>
+      {capabilities.map((cap) => (
+        <li class="service m-surface">
+          <div class="service__text">
+            <h3 class="m-text-4">{cap.title}</h3>
+            <p class="m-text-5 service__line">{cap.line}</p>
+            <ul class="service__tags" data-8b-items>
+              {cap.tags.map((tag) => (
+                <li class="m-badge">{tag}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="service__media" data-8b-motion="iris" data-8b-enter="86%">
+            <img
+              src={withBase(cap.image)}
+              width="1200"
+              height="900"
+              alt={cap.alt}
+              loading="lazy"
+            />
+          </div>
+          <span class="service__shade" aria-hidden="true"></span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- contact: directly after "What I do" (everything between removed per request) -->
+  <section id="contact" data-8b-section="contact" aria-labelledby="contact-title">
+    <h2 class="m-text-3 contact__title" id="contact-title" style="--len:10">
+      <span class="contact__voice">Let's talk</span><span class="m-dot" aria-hidden="true"></span>
+    </h2>
+    <div class="contact__grid">
+      <div class="contact__info">
+        <p class="m-text-5 contact__lead">
+          Tell me about the space, project, or artwork you have in mind. I'd love to hear what you are shaping.
+        </p>
+        <dl class="contact__places">
+          <div>
+            <dt class="m-text-7">Discipline</dt>
+            <dd class="m-text">Architecture &amp; Spatial Design</dd>
+            <dd class="m-text">Residential · Interiors · Conservation</dd>
+          </div>
+          <div>
+            <dt class="m-text-7">Portfolio</dt>
+            <dd class="m-text">
+              <a class="m-link-2" href={withBase('/projects')}>{projects.length} Architectural Projects</a>
+            </dd>
+            <dd class="m-text">
+              <a class="m-link-2" href={withBase('/artworks')}>{artworks.length} Artworks</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <form class="contact__form m-surface" id="contact-form" novalidate>
+        <div class="contact__pair">
+          <label class="m-text-6">
+            Your name
+            <input class="m-field" name="name" type="text" autocomplete="name" required />
+          </label>
+          <label class="m-text-6">
+            Email
+            <input class="m-field" name="email" type="email" autocomplete="email" required />
+          </label>
+        </div>
+        <div class="contact__pair">
+          <label class="m-text-6">
+            Location (optional)
+            <input class="m-field" name="location" type="text" />
+          </label>
+          <label class="m-text-6">
+            Topic
+            <select class="m-field" name="topic">
+              <option>Residential architecture</option>
+              <option>Interior design</option>
+              <option>Conservation / planning</option>
+              <option>Artwork inquiry</option>
+              <option>Something else</option>
+            </select>
+          </label>
+        </div>
+        <label class="m-text-6">
+          A few words about your project
+          <textarea class="m-field" name="message" rows="3" required></textarea>
+        </label>
+        <div class="contact__actions">
+          <button class="m-btn" type="submit">
+            <span class="m-btn__label">Send message</span>
+          </button>
+          <p
+            class="m-text contact__status"
+            id="contact-status"
+            role="status"
+            aria-live="polite"
+            data-success="Thank you — your message details are validated. Please connect directly when email contact is shared."
+            data-error="Please add your name, a valid email, and a few words about your project."
+          ></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('contact-status');
+    if (!form || !status) return;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        status.textContent = status.getAttribute('data-error') || '';
+        return;
+      }
+      status.textContent = status.getAttribute('data-success') || '';
+      form.reset();
+    });
+  })();
+</script>

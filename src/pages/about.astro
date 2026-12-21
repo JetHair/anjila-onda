@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { architect, withBase } from '@data/site';
+import { getAllProjects, getAllArtworks } from '@data/portfolio';
+
+const projects = await getAllProjects();
+const artworks = await getAllArtworks();
+const cover = projects[0]?.coverImageUrl;
+---
+
+<BaseLayout title={`About — ${architect.fullName}`} description={architect.metaDescription}>
+  <section class="sub-hero sub-hero--light">
+    <div class="sub-hero__inner">
+      <a class="m-link" href={withBase('/')}>
+        <span class="m-link__label">&larr; Back home</span>
+      </a>
+      <h1 class="m-text-3">
+        {architect.fullName}<span class="m-dot" aria-hidden="true"></span>
+      </h1>
+      <p class="m-text-5 sub-hero__lead">
+        {architect.heroLead}
+      </p>
+    </div>
+  </section>
+
+  <section class="sub-band">
+    <div class="about-grid">
+      {cover && (
+        <figure class="about-media">
+          <img src={cover} alt={architect.fullName} />
+        </figure>
+      )}
+      <div>
+        <div class="about-stats">
+          <div class="about-row">
+            <span class="m-text-6 about-row__label">Discipline</span>
+            <span class="m-text-7">Architecture &amp; Spatial Design</span>
+          </div>
+          <div class="about-row">
+            <span class="m-text-6 about-row__label">Projects</span>
+            <span class="m-text-7">{projects.length}</span>
+          </div>
+          <div class="about-row">
+            <span class="m-text-6 about-row__label">Artworks</span>
+            <span class="m-text-7">{artworks.length}</span>
+          </div>
+          <div class="about-row">
+            <span class="m-text-6 about-row__label">Focus</span>
+            <span class="m-text-7">Residential · Interiors · Conservation</span>
+          </div>
+        </div>
+        <div class="about-actions">
+          <a class="m-btn" href={withBase('/projects')}>
+            <span class="m-btn__label">View projects</span>
+          </a>
+          <a class="m-link" href={withBase('/artworks')}>
+            <span class="m-link__label">Explore artworks</span>
+            <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

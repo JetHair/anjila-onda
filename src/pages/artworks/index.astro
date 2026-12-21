@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { architect, withBase } from '@data/site';
+import { getAllArtworks } from '@data/portfolio';
+
+const artworks = await getAllArtworks();
+---
+
+<BaseLayout
+  title={`Artworks — ${architect.fullName}`}
+  description={`Paintings and visual artworks by ${architect.fullName}.`}
+>
+  <section class="sub-hero">
+    <div class="sub-hero__inner">
+      <a class="m-link" href={withBase('/')}>
+        <span class="m-link__label">&larr; Back home</span>
+      </a>
+      <h1 class="m-text-3">
+        Artworks<span class="m-dot" aria-hidden="true"></span>
+      </h1>
+      <p class="m-text-5 sub-hero__lead">
+        Paintings and personal visual studies shaped by color, memory, and quiet observation.
+      </p>
+    </div>
+  </section>
+
+  <section class="sub-band sub-band--dark">
+    <div style="display:grid;gap:clamp(24px,4vh,40px)">
+      {artworks.map((artwork) => (
+        <article class="artwork-row" id={artwork.slug}>
+          <div class="artwork-row__media">
+            {artwork.imageUrl && (
+              <img src={artwork.imageUrl} alt={artwork.title} loading="lazy" />
+            )}
+          </div>
+          <div class="artwork-row__body">
+            <div class="detail-meta">
+              <span class="m-badge">{artwork.year}</span>
+              {artwork.tags.map((tag) => (
+                <span class="m-badge">{tag}</span>
+              ))}
+            </div>
+            <h2 class="m-text-4">{artwork.title}</h2>
+            {artwork.description && (
+              <p class="m-text-5 artwork-row__desc">{artwork.description}</p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { architect, withBase } from '@data/site';
+import { getAllProjects } from '@data/portfolio';
+
+const projects = await getAllProjects();
+const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title={`Projects — ${architect.fullName}`}
+  description={`Architectural projects by ${architect.fullName}.`}
+>
+  <section class="sub-hero">
+    <div class="sub-hero__inner">
+      <a class="m-link" href={withBase('/')}>
+        <span class="m-link__label">&larr; Back home</span>
+      </a>
+      <h1 class="m-text-3">
+        Projects<span class="m-dot" aria-hidden="true"></span>
+      </h1>
+      <p class="m-text-5 sub-hero__lead">
+        {projects.length} residential, interior, workspace, conservation, and planning projects.
+      </p>
+    </div>
+  </section>
+
+  <section class="sub-band sub-band--dark">
+    <div class="filter-bar" role="group" aria-label="Filter projects by year">
+      <button type="button" class="filter-btn is-active" data-year="all">
+        All ({projects.length})
+      </button>
+      {years.map((year) => (
+        <button type="button" class="filter-btn" data-year={String(year)}>
+          {year}
+        </button>
+      ))}
+    </div>
+
+    <div class="sub-grid sub-grid--3" id="projects-grid">
+      {projects.map((project) => (
+        <a
+          class="p-card"
+          href={withBase(`/projects/${project.slug}`)}
+          data-project-year={String(project.year)}
+        >
+          <div class="p-card__media">
+            {project.coverImageUrl && (
+              <img src={project.coverImageUrl} alt={project.title} loading="lazy" />
+            )}
+            <span class="m-badge p-card__badge">
+              {project.year}{project.tags[0] ? ` · ${project.tags[0]}` : ''}
+            </span>
+          </div>
+          <div class="p-card__body">
+            <h2 class="m-text-7">{project.title}</h2>
+            {project.description && <p class="m-text p-card__desc">{project.description}</p>}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('.filter-btn[data-year]');
+    const cards = document.querySelectorAll('#projects-grid [data-project-year]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const year = btn.getAttribute('data-year');
+        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        cards.forEach((card) => {
+          const match = year === 'all' || card.getAttribute('data-project-year') === year;
+          card.toggleAttribute('hidden', !match);
+        });
+      });
+    });
+  })();
+</script>

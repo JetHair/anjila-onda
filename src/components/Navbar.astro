@@ -1,0 +1,74 @@
+---
+import { architect, navLinks, withBase } from '@data/site';
+---
+
+<header id="navigation" class="nav" data-8b-section="navigation">
+  <a
+    class="nav__brand"
+    href={withBase('/')}
+    aria-label={`${architect.fullName}, back to the top`}
+  >
+    {architect.shortName}<span class="m-dot" aria-hidden="true"></span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <ul data-8b-items>
+      {navLinks.map((link) => (
+        <li>
+          <a class="m-link-2" href={withBase(link.href)}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <a class="m-btn nav__cta" href={withBase('/#contact')}>
+    <span class="m-btn__label">Let's talk</span>
+  </a>
+  <button class="m-btn-2 nav__menu" type="button" popovertarget="menu">
+    <span class="m-btn__label">Menu</span>
+  </button>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" popover>
+    <div class="menu__top">
+      <button
+        class="m-icon menu__close"
+        type="button"
+        aria-label="Close the menu"
+        popovertarget="menu"
+        popovertargetaction="hide"
+        autofocus
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 3l10 10M13 3 3 13" />
+        </svg>
+      </button>
+    </div>
+    <ul class="menu__list" data-8b-items>
+      <li>
+        <a href={withBase('/#projects')}>
+          Projects<span class="m-dot" aria-hidden="true"></span>
+        </a>
+      </li>
+      <li>
+        <a href={withBase('/#artworks')}>
+          Artworks<span class="m-dot" aria-hidden="true"></span>
+        </a>
+      </li>
+      <li>
+        <a href={withBase('/#capabilities')}>
+          What I do<span class="m-dot" aria-hidden="true"></span>
+        </a>
+      </li>
+      <li>
+        <a href={withBase('/about')}>
+          About<span class="m-dot" aria-hidden="true"></span>
+        </a>
+      </li>
+      <li>
+        <a href={withBase('/#contact')}>
+          Contact<span class="m-dot" aria-hidden="true"></span>
+        </a>
+      </li>
+    </ul>
+    <p class="m-text menu__foot">{architect.fullName} · Architecture &amp; Spatial Design</p>
+  </div>
+</header>

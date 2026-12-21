@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { architect, withBase } from '@data/site';
+import { getAllProjects, getOtherProjects } from '@data/portfolio';
+
+export async function getStaticPaths() {
+  const projects = await getAllProjects();
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const others = await getOtherProjects(project.slug, 3);
+---
+
+<BaseLayout
+  title={`${project.title} — ${architect.fullName}`}
+  description={project.description || `${project.title} (${project.year}) by ${architect.fullName}.`}
+>
+  <section class="sub-hero">
+    <div class="sub-hero__inner">
+      <a class="m-link" href={withBase('/projects')}>
+        <span class="m-link__label">&larr; All projects</span>
+      </a>
+      <div class="detail-meta">
+        <span class="m-badge">{project.year}</span>
+        {project.tags.map((tag) => (
+          <span class="m-badge">{tag}</span>
+        ))}
+      </div>
+      <h1 class="m-text-3">
+        {project.title}<span class="m-dot" aria-hidden="true"></span>
+      </h1>
+      {project.description && (
+        <p class="m-text-5 sub-hero__lead">{project.description}</p>
+      )}
+    </div>
+    {project.coverImageUrl && (
+      <figure class="detail-cover">
+        <img src={project.coverImageUrl} alt={project.title} />
+      </figure>
+    )}
+  </section>
+
+  {project.contentSections.length > 0 && (
+    <section class="sub-band">
+      <div class="detail-sections">
+        {project.contentSections.map((sec) => {
+          const isSplit = sec.layout === 'text-left' || sec.layout === 'text-right';
+          return (
+            <article
+              class:list={[
+                'detail-sec',
+                isSplit && 'detail-sec--split',
+                sec.layout === 'text-right' && 'detail-sec--right',
+              ]}
+            >
+              {(sec.heading || sec.text) && (
+                <div class="detail-sec__text">
+                  {sec.heading && <h2 class="m-text-4">{sec.heading}</h2>}
+                  {sec.text && <p class="m-text-5">{sec.text}</p>}
+                </div>
+              )}
+              {sec.imageUrl && (
+                <figure class="detail-sec__img">
+                  <img
+                    src={sec.imageUrl}
+                    alt={sec.heading || project.title}
+                    loading="lazy"
+                  />
+                </figure>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <section class="sub-band sub-band--dark">
+    <div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vh,48px)">
+      <h2 class="m-text-4">
+        More projects<span class="m-dot" aria-hidden="true"></span>
+      </h2>
+      <a class="m-link" href={withBase('/projects')}>
+        <span class="m-link__label">Browse all</span>
+        <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+        </svg>
+      </a>
+    </div>
+    <div class="sub-grid sub-grid--3">
+      {others.map((item) => (
+        <a class="p-card" href={withBase(`/projects/${item.slug}`)}>
+          <div class="p-card__media">
+            {item.coverImageUrl && (
+              <img src={item.coverImageUrl} alt={item.title} loading="lazy" />
+            )}
+            <span class="m-badge p-card__badge">{item.year}</span>
+          </div>
+          <div class="p-card__body">
+            <h3 class="m-text-7">{item.title}</h3>
+            {item.description && <p class="m-text p-card__desc">{item.description}</p>}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
